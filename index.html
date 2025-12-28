@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zenith Pro | Temporal Intelligence Engine</title>
+    <meta name="description" content="A sophisticated AI-powered temporal engine that predicts your future trajectory based on generation and interests.">
+    
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Zenith Pro | Temporal Intelligence">
+    <meta property="og:description" content="Unlock your generational destiny with AI future forecasting.">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --accent-blue: #0ea5e9;
+            --accent-purple: #8b5cf6;
+            --accent-green: #10b981;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+            letter-spacing: -0.02em;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        /* Hyperlight Mesh Gradient */
+        .mesh-gradient {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background: 
+                radial-gradient(at 0% 0%, hsla(210, 100%, 98%, 1) 0, transparent 50%), 
+                radial-gradient(at 50% 0%, hsla(190, 100%, 90%, 0.4) 0, transparent 50%), 
+                radial-gradient(at 100% 0%, hsla(270, 100%, 90%, 0.4) 0, transparent 50%),
+                radial-gradient(at 0% 100%, hsla(180, 100%, 90%, 0.3) 0, transparent 50%),
+                radial-gradient(at 100% 100%, hsla(330, 100%, 95%, 0.5) 0, transparent 50%);
+            filter: blur(40px);
+        }
+        .grain {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            opacity: 0.02;
+            pointer-events: none;
+            background-image: url('https://grainy-gradients.vercel.app/noise.svg');
+            z-index: 50;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(40px);
+            border: 1px solid rgba(0, 0, 0, 0.04);
+            box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.05);
+        }
+        .text-gradient-blue {
+            background: linear-gradient(135deg, #0ea5e9, #6366f1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            filter: none;
+            cursor: pointer;
+            opacity: 0.5;
+        }
+        input[type="date"]::-webkit-calendar-picker-indicator:hover {
+            opacity: 1;
+        }
+        
+        @keyframes fade-in {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade { animation: fade-in 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    </style>
+    <script type="importmap">
+    {
+      "imports": {
+        "react": "https://esm.sh/react@^19.2.3",
+        "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+        "react/": "https://esm.sh/react@^19.2.3/",
+        "@google/genai": "https://esm.sh/@google/genai@^1.34.0",
+        "d3": "https://esm.sh/d3@^7.9.0"
+      }
+    }
+    </script>
+</head>
+<body>
+    <div class="mesh-gradient"></div>
+    <div class="grain"></div>
+    <div id="root"></div>
+    <script type="module" src="index.tsx"></script>
+</body>
+</html>

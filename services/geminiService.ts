@@ -1,4 +1,3 @@
-
 import { GoogleGenAI, Type } from "@google/genai";
 import { UserInput, AgeDetails, PredictionData } from "../types";
 
@@ -6,22 +5,27 @@ export const getFuturePrediction = async (input: UserInput, ageDetails: AgeDetai
   const ai = new GoogleGenAI({ apiKey: process.env.API_KEY || '' });
   
   const prompt = `
-    Analyze this individual for a sophisticated future prediction report:
-    - Date of Birth: ${input.dob}
-    - Current Age: ${ageDetails.years} years old
-    - Generation: ${ageDetails.generation}
-    - Interests: ${input.interests.join(", ")}
-    - Preferred Vibe: ${input.vibe}
+    Perform a high-fidelity temporal projection for an individual with the following parameters:
+    - Chronological Origin: ${input.dob}
+    - Current Biological Age: ${ageDetails.years} solar years
+    - Generational Cohort: ${ageDetails.generation}
+    - Intellectual Interests: ${input.interests.join(", ")}
+    - Aesthetic Preference: ${input.vibe}
 
-    Based on current technological trends (AI, biotech, climate change, space travel) and their generational characteristics, predict their future trajectory.
-    Provide a detailed outlook for:
-    1. Short Term (Next 10 years)
-    2. Mid Term (Next 25 years)
-    3. Long Term (Next 50 years)
-    4. Tech Influence on their specific lifestyle.
-    5. Career/Social outlook.
+    Contextualize the projection within emerging trends: 
+    - The advent of Artificial General Intelligence (AGI).
+    - Longitudinal life extension (Longevity science).
+    - Decentralized autonomous systems.
+    - Multi-planetary human expansion.
 
-    Format the response as JSON.
+    Generate a detailed future trajectory in JSON format:
+    1. shortTerm: A 10-year outlook focusing on immediate career/lifestyle evolution.
+    2. midTerm: A 25-year projection considering mid-life/late-life technological integration.
+    3. longTerm: A 50-year legacy projection in a post-singularity world.
+    4. techInfluence: How specific technologies (like BCI or CRISPR) will directly alter their daily experience.
+    5. careerOutlook: The specific evolution of their work or societal contribution.
+
+    The tone should be sophisticated, analytical, and visionary.
   `;
 
   const response = await ai.models.generateContent({
@@ -44,6 +48,6 @@ export const getFuturePrediction = async (input: UserInput, ageDetails: AgeDetai
   });
 
   const text = response.text;
-  if (!text) throw new Error("No prediction received from AI.");
+  if (!text) throw new Error("Temporal projection engine failed to return data.");
   return JSON.parse(text);
 };
